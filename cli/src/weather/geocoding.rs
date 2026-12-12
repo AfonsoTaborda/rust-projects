@@ -13,11 +13,16 @@ pub struct GeocodingResult {
 }
 
 pub fn fetch_geocoding_data(name: &str, country: &str) -> Result<GeocodingResult, Error> {
-    let url = format!(
-        "https://geocoding-api.open-meteo.com/v1/search?name={}&count=10&language=en&format=json&countryCode={}",
-        name, country
-    );
-    let response = match reqwest::blocking::get(&url) {
+    let url = "https://geocoding-api.open-meteo.com/v1/search";
+    let params = [
+        ("name", name.to_string()),
+        ("countryCode", country.to_string()),
+        ("count", "10".to_string()),
+        ("language", "en".to_string()),
+        ("format", "json".to_string()),
+    ];
+    let url = reqwest::Url::parse_with_params(url, &params).unwrap();
+    let response = match reqwest::blocking::get(url) {
         Err(e) => return Err(e),
         Ok(resp) => resp,
     };
