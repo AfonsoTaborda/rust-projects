@@ -34,12 +34,7 @@ pub fn fetch_weather_data(latitude: f32, longitude: f32) -> Result<Weather, Erro
         (
             "current",
             "temperature_2m,wind_speed_10m,precipitation_probability".to_string(),
-        ),
-        (
-            "hourly",
-            "temperature_2m,relative_humidity_2m,wind_speed_10m,precipitation_probability"
-                .to_string(),
-        ),
+        )
     ];
     let url = reqwest::Url::parse_with_params(url, &params).unwrap();
     let response = match reqwest::blocking::get(url) {
